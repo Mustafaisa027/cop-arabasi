@@ -1,4 +1,4 @@
-# Gemstone robot kol
+# Çöp arabası
 
 T3 Gemstone O1 (TI AM67A) üzerinde 5 servolu robot kol denemeleri: servo sürücü, IMX219 kamera
 ve edge AI hızlandırıcısında yüz algılayıp tabanı yüze çeviren takip programı.
