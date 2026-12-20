@@ -1,0 +1,10 @@
+# Üst klasör *.jpg ve *.log dosyalarını dışlıyor; burada test görselleri ve kayıtlar gerekli
+!*.jpg
+!*.log
+__pycache__/
+ortam/
+araclar/
+veri/ham/
+veri/kaynak/
+sonuc.json
+cikti.mp4

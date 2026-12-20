@@ -1,0 +1,19 @@
+{
+  "metrik_adi": "mAP@0.5",
+  "metrik_degeri": 0.3877,
+  "fps": 0.91,
+  "gecikme_ort_ms": 1094.3,
+  "gecikme_p95_ms": 1109.03,
+  "ornek_sayisi": 240,
+  "ek_metrikler": {
+    "AP50_teneke": 0.4675,
+    "AP50_pet_sise": 0.5828,
+    "AP50_kagit": 0.3463,
+    "AP50_karton_kutu": 0.1219,
+    "AP50_ambalaj": 0.4199,
+    "mAP@0.5:0.95": 0.2612,
+    "precision@0.3": 0.5,
+    "recall@0.3": 0.4129,
+    "cikarim_ort_ms": 1083.02
+  }
+}

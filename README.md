@@ -11,6 +11,7 @@ ve edge AI hızlandırıcısında yüz algılayıp tabanı yüze çeviren takip 
 | `ai_yuz.py`, `ai.sh` | kamera → donanım ISP → yüz algılama (C7x/TIDL), isteğe bağlı taban takibi |
 | `takip.py` | aynı takibin yalnızca CPU ile çalışan hali (kamera ayarları da burada) |
 | `onizleme.py` | odak ayarı için CPU ile canlı önizleme |
+| [`cop-tespit/`](cop-tespit/README.md) | beş sınıflı çöp tespiti: eğitim, C7x için derlenmiş model, test sonuçları ve kart uygulaması |
 
 ## Bağlantılar
 

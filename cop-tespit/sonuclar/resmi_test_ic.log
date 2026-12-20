@@ -1,0 +1,736 @@
+./ortam/lib/python3.10/site-packages/mmengine/optim/optimizer/zero_optimizer.py:11: DeprecationWarning: `TorchScript` support for functional optimizers is deprecated and will be removed in a future PyTorch release. Consider using the `torch.compile` optimizer instead.
+  from torch.distributed.optim import \
+12/20 05:53:13 - mmengine - INFO - 
+------------------------------------------------------------
+System environment:
+    sys.platform: linux
+    Python: 3.10.22 (main, Oct  9 2026, 15:21:30) [Clang 22.1.3 ]
+    CUDA available: True
+    MUSA available: False
+    numpy_random_seed: 1182629037
+    GPU 0: NVIDIA GeForce RTX 4050 Laptop GPU
+    CUDA_HOME: None
+    GCC: cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+    PyTorch: 2.4.0+cu121
+    PyTorch compiling details: PyTorch built with:
+  - GCC 9.3
+  - C++ Version: 201703
+  - Intel(R) oneAPI Math Kernel Library Version 2022.2-Product Build 20220804 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.4.2 (Git Hash 1137e04ec0b5251ca2b4400a4fd3c667ce843d67)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX2
+  - CUDA Runtime 12.1
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 90.1  (built against CUDA 12.4)
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=9.1.0, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-unused-function -Wno-unused-result -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=pedantic -Wno-error=old-style-cast -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_VERSION=2.4.0, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, 
+
+    TorchVision: 0.19.0+cu121
+    OpenCV: 4.11.0
+    MMEngine: 0.10.7
+
+Runtime environment:
+    cudnn_benchmark: False
+    mp_cfg: {'mp_start_method': 'fork', 'opencv_num_threads': 0}
+    dist_cfg: {'backend': 'nccl'}
+    seed: 1182629037
+    Distributed launcher: none
+    Distributed training: False
+    GPU number: 1
+------------------------------------------------------------
+
+12/20 05:53:13 - mmengine - INFO - Config:
+LR = 0.005
+SON = 15
+TOPLAM = 150
+VERI = './veri/hazir/'
+YIGIN = 32
+_yukle = [
+    dict(type='LoadImageFromFile'),
+    dict(type='LoadAnnotations', with_bbox=True),
+]
+auto_scale_lr = dict(base_batch_size=64, enable=False)
+backend_args = None
+base_lr = 0.01
+boyut = (
+    640,
+    640,
+)
+convert_to_lite_model = dict(model_surgery=1)
+custom_hooks = []
+data_root = 'data/coco/'
+dataset_type = 'CocoDataset'
+default_hooks = dict(
+    checkpoint=dict(
+        interval=1,
+        max_keep_ckpts=2,
+        rule='greater',
+        save_best='coco/bbox_mAP_50',
+        type='CheckpointHook'),
+    logger=dict(interval=25, type='LoggerHook'),
+    param_scheduler=dict(type='ParamSchedulerHook'),
+    sampler_seed=dict(type='DistSamplerSeedHook'),
+    timer=dict(type='IterTimerHook'),
+    visualization=dict(type='DetVisualizationHook'))
+default_scope = 'mmdet'
+env_cfg = dict(
+    cudnn_benchmark=False,
+    dist_cfg=dict(backend='nccl'),
+    mp_cfg=dict(mp_start_method='fork', opencv_num_threads=0))
+img_scale = (
+    640,
+    640,
+)
+img_scales = [
+    (
+        640,
+        640,
+    ),
+    (
+        320,
+        320,
+    ),
+    (
+        960,
+        960,
+    ),
+]
+interval = 1
+load_from = None
+log_level = 'INFO'
+log_processor = dict(by_epoch=True, type='LogProcessor', window_size=50)
+max_epochs = 150
+meta = dict(
+    classes=(
+        'teneke',
+        'pet_sise',
+        'kagit',
+        'karton_kutu',
+        'ambalaj',
+    ))
+model = dict(
+    backbone=dict(
+        act_cfg=dict(type='ReLU'),
+        deepen_factor=0.33,
+        norm_cfg=dict(eps=0.001, momentum=0.03, type='BN'),
+        out_indices=(
+            2,
+            3,
+            4,
+        ),
+        spp_kernal_sizes=(
+            5,
+            9,
+            13,
+        ),
+        type='CSPDarknet',
+        use_depthwise=False,
+        widen_factor=0.25),
+    bbox_head=dict(
+        act_cfg=dict(type='ReLU'),
+        feat_channels=64,
+        in_channels=64,
+        loss_bbox=dict(
+            eps=1e-16,
+            loss_weight=5.0,
+            mode='square',
+            reduction='sum',
+            type='IoULoss'),
+        loss_cls=dict(
+            loss_weight=1.0,
+            reduction='sum',
+            type='CrossEntropyLoss',
+            use_sigmoid=True),
+        loss_l1=dict(loss_weight=1.0, reduction='sum', type='L1Loss'),
+        loss_obj=dict(
+            loss_weight=1.0,
+            reduction='sum',
+            type='CrossEntropyLoss',
+            use_sigmoid=True),
+        norm_cfg=dict(eps=0.001, momentum=0.03, type='BN'),
+        num_classes=5,
+        stacked_convs=2,
+        strides=(
+            8,
+            16,
+            32,
+        ),
+        type='YOLOXHead',
+        use_depthwise=False),
+    data_preprocessor=dict(
+        batch_augments=[
+            dict(
+                interval=10,
+                random_size_range=(
+                    320,
+                    640,
+                ),
+                size_divisor=32,
+                type='BatchSyncRandomResize'),
+        ],
+        pad_size_divisor=32,
+        type='DetDataPreprocessor'),
+    neck=dict(
+        act_cfg=dict(type='ReLU'),
+        in_channels=[
+            64,
+            128,
+            256,
+        ],
+        norm_cfg=dict(eps=0.001, momentum=0.03, type='BN'),
+        num_csp_blocks=1,
+        out_channels=64,
+        type='YOLOXPAFPN',
+        upsample_cfg=dict(mode='nearest', scale_factor=2),
+        use_depthwise=False),
+    test_cfg=dict(nms=dict(iou_threshold=0.65, type='nms'), score_thr=0.01),
+    train_cfg=dict(assigner=dict(center_radius=2.5, type='SimOTAAssigner')),
+    type='YOLOX')
+num_last_epochs = 15
+optim_wrapper = dict(
+    clip_grad=dict(max_norm=35),
+    loss_scale='dynamic',
+    optimizer=dict(
+        lr=0.005, momentum=0.9, nesterov=True, type='SGD',
+        weight_decay=0.0005),
+    paramwise_cfg=dict(bias_decay_mult=0.0, norm_decay_mult=0.0),
+    type='AmpOptimWrapper')
+param_scheduler = [
+    dict(
+        begin=0,
+        by_epoch=True,
+        convert_to_iter_based=True,
+        end=3,
+        type='mmdet.QuadraticWarmupLR'),
+    dict(
+        T_max=132,
+        begin=3,
+        by_epoch=True,
+        convert_to_iter_based=True,
+        end=135,
+        eta_min=0.00025,
+        type='CosineAnnealingLR'),
+    dict(begin=135, by_epoch=True, end=150, factor=1, type='ConstantLR'),
+]
+resume = False
+siniflar = (
+    'teneke',
+    'pet_sise',
+    'kagit',
+    'karton_kutu',
+    'ambalaj',
+)
+test_cfg = dict(type='TestLoop')
+test_dataloader = dict(
+    batch_size=32,
+    dataset=dict(
+        ann_file='test_ic.json',
+        data_prefix=dict(img='gorsel/'),
+        data_root='./veri/hazir/',
+        metainfo=dict(
+            classes=(
+                'teneke',
+                'pet_sise',
+                'kagit',
+                'karton_kutu',
+                'ambalaj',
+            )),
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(keep_ratio=True, scale=(
+                416,
+                416,
+            ), type='Resize'),
+            dict(
+                pad_to_square=True,
+                pad_val=dict(img=(
+                    114.0,
+                    114.0,
+                    114.0,
+                )),
+                type='Pad'),
+            dict(type='LoadAnnotations', with_bbox=True),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                ),
+                type='PackDetInputs'),
+        ],
+        test_mode=True,
+        type='CocoDataset'),
+    drop_last=False,
+    num_workers=3,
+    persistent_workers=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+test_evaluator = dict(
+    ann_file='./veri/hazir/test_ic.json',
+    classwise=True,
+    metric='bbox',
+    type='CocoMetric')
+test_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(keep_ratio=True, scale=(
+        416,
+        416,
+    ), type='Resize'),
+    dict(
+        pad_to_square=True,
+        pad_val=dict(img=(
+            114.0,
+            114.0,
+            114.0,
+        )),
+        type='Pad'),
+    dict(type='LoadAnnotations', with_bbox=True),
+    dict(
+        meta_keys=(
+            'img_id',
+            'img_path',
+            'ori_shape',
+            'img_shape',
+            'scale_factor',
+        ),
+        type='PackDetInputs'),
+]
+train_cfg = dict(
+    dynamic_intervals=[
+        (
+            135,
+            1,
+        ),
+    ],
+    max_epochs=150,
+    type='EpochBasedTrainLoop',
+    val_interval=5)
+train_dataloader = dict(
+    batch_size=32,
+    dataset=dict(
+        dataset=dict(
+            ann_file='train.json',
+            data_prefix=dict(img='gorsel/'),
+            data_root='./veri/hazir/',
+            filter_cfg=dict(filter_empty_gt=False, min_size=32),
+            metainfo=dict(
+                classes=(
+                    'teneke',
+                    'pet_sise',
+                    'kagit',
+                    'karton_kutu',
+                    'ambalaj',
+                )),
+            pipeline=[
+                dict(type='LoadImageFromFile'),
+                dict(type='LoadAnnotations', with_bbox=True),
+            ],
+            type='CocoDataset'),
+        pipeline=[
+            dict(img_scale=(
+                640,
+                640,
+            ), pad_val=114.0, type='Mosaic'),
+            dict(
+                border=(
+                    -320,
+                    -320,
+                ),
+                scaling_ratio_range=(
+                    0.5,
+                    1.5,
+                ),
+                type='RandomAffine'),
+            dict(
+                hue_delta=8,
+                saturation_delta=40,
+                type='YOLOXHSVRandomAug',
+                value_delta=40),
+            dict(direction='horizontal', prob=0.5, type='RandomFlip'),
+            dict(direction='vertical', prob=0.3, type='RandomFlip'),
+            dict(keep_ratio=True, scale=(
+                640,
+                640,
+            ), type='Resize'),
+            dict(
+                pad_to_square=True,
+                pad_val=dict(img=(
+                    114.0,
+                    114.0,
+                    114.0,
+                )),
+                type='Pad'),
+            dict(
+                keep_empty=False,
+                min_gt_bbox_wh=(
+                    4,
+                    4,
+                ),
+                type='FilterAnnotations'),
+            dict(type='PackDetInputs'),
+        ],
+        type='MultiImageMixDataset'),
+    drop_last=True,
+    num_workers=8,
+    persistent_workers=True,
+    pin_memory=True,
+    sampler=dict(shuffle=True, type='DefaultSampler'))
+train_dataset = dict(
+    dataset=dict(
+        ann_file='annotations/instances_train2017.json',
+        backend_args=None,
+        data_prefix=dict(img='train2017/'),
+        data_root='data/coco/',
+        filter_cfg=dict(filter_empty_gt=False, min_size=32),
+        pipeline=[
+            dict(backend_args=None, type='LoadImageFromFile'),
+            dict(type='LoadAnnotations', with_bbox=True),
+        ],
+        type='CocoDataset'),
+    pipeline=[
+        dict(img_scale=(
+            640,
+            640,
+        ), pad_val=114.0, type='Mosaic'),
+        dict(
+            border=(
+                -320,
+                -320,
+            ),
+            scaling_ratio_range=(
+                0.1,
+                2,
+            ),
+            type='RandomAffine'),
+        dict(
+            img_scale=(
+                640,
+                640,
+            ),
+            pad_val=114.0,
+            ratio_range=(
+                0.8,
+                1.6,
+            ),
+            type='MixUp'),
+        dict(type='YOLOXHSVRandomAug'),
+        dict(prob=0.5, type='RandomFlip'),
+        dict(keep_ratio=True, scale=(
+            640,
+            640,
+        ), type='Resize'),
+        dict(
+            pad_to_square=True,
+            pad_val=dict(img=(
+                114.0,
+                114.0,
+                114.0,
+            )),
+            type='Pad'),
+        dict(
+            keep_empty=False,
+            min_gt_bbox_wh=(
+                1,
+                1,
+            ),
+            type='FilterAnnotations'),
+        dict(type='PackDetInputs'),
+    ],
+    type='MultiImageMixDataset')
+train_pipeline = [
+    dict(img_scale=(
+        640,
+        640,
+    ), pad_val=114.0, type='Mosaic'),
+    dict(
+        border=(
+            -320,
+            -320,
+        ),
+        scaling_ratio_range=(
+            0.5,
+            1.5,
+        ),
+        type='RandomAffine'),
+    dict(
+        hue_delta=8,
+        saturation_delta=40,
+        type='YOLOXHSVRandomAug',
+        value_delta=40),
+    dict(direction='horizontal', prob=0.5, type='RandomFlip'),
+    dict(direction='vertical', prob=0.3, type='RandomFlip'),
+    dict(keep_ratio=True, scale=(
+        640,
+        640,
+    ), type='Resize'),
+    dict(
+        pad_to_square=True,
+        pad_val=dict(img=(
+            114.0,
+            114.0,
+            114.0,
+        )),
+        type='Pad'),
+    dict(keep_empty=False, min_gt_bbox_wh=(
+        4,
+        4,
+    ), type='FilterAnnotations'),
+    dict(type='PackDetInputs'),
+]
+tta_model = dict(
+    tta_cfg=dict(max_per_img=100, nms=dict(iou_threshold=0.65, type='nms')),
+    type='DetTTAModel')
+tta_pipeline = [
+    dict(backend_args=None, type='LoadImageFromFile'),
+    dict(
+        transforms=[
+            [
+                dict(keep_ratio=True, scale=(
+                    640,
+                    640,
+                ), type='Resize'),
+                dict(keep_ratio=True, scale=(
+                    320,
+                    320,
+                ), type='Resize'),
+                dict(keep_ratio=True, scale=(
+                    960,
+                    960,
+                ), type='Resize'),
+            ],
+            [
+                dict(prob=1.0, type='RandomFlip'),
+                dict(prob=0.0, type='RandomFlip'),
+            ],
+            [
+                dict(
+                    pad_to_square=True,
+                    pad_val=dict(img=(
+                        114.0,
+                        114.0,
+                        114.0,
+                    )),
+                    type='Pad'),
+            ],
+            [
+                dict(type='LoadAnnotations', with_bbox=True),
+            ],
+            [
+                dict(
+                    meta_keys=(
+                        'img_id',
+                        'img_path',
+                        'ori_shape',
+                        'img_shape',
+                        'scale_factor',
+                        'flip',
+                        'flip_direction',
+                    ),
+                    type='PackDetInputs'),
+            ],
+        ],
+        type='TestTimeAug'),
+]
+val_cfg = dict(type='ValLoop')
+val_dataloader = dict(
+    batch_size=32,
+    dataset=dict(
+        ann_file='val.json',
+        data_prefix=dict(img='gorsel/'),
+        data_root='./veri/hazir/',
+        metainfo=dict(
+            classes=(
+                'teneke',
+                'pet_sise',
+                'kagit',
+                'karton_kutu',
+                'ambalaj',
+            )),
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(keep_ratio=True, scale=(
+                416,
+                416,
+            ), type='Resize'),
+            dict(
+                pad_to_square=True,
+                pad_val=dict(img=(
+                    114.0,
+                    114.0,
+                    114.0,
+                )),
+                type='Pad'),
+            dict(type='LoadAnnotations', with_bbox=True),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                ),
+                type='PackDetInputs'),
+        ],
+        test_mode=True,
+        type='CocoDataset'),
+    drop_last=False,
+    num_workers=3,
+    persistent_workers=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+val_evaluator = dict(
+    ann_file='./veri/hazir/val.json',
+    classwise=True,
+    metric='bbox',
+    type='CocoMetric')
+vis_backends = [
+    dict(type='LocalVisBackend'),
+]
+visualizer = dict(
+    name='visualizer',
+    type='DetLocalVisualizer',
+    vis_backends=[
+        dict(type='LocalVisBackend'),
+    ])
+work_dir = '/tmp/tmp5ghlrdbx'
+
+12/20 05:53:14 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.
+12/20 05:53:14 - mmengine - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+before_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DistSamplerSeedHook                
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) IterTimerHook                      
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_val_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_val_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_val_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_test_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_test_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_test_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_run:
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+./araclar/torchmodelopt/edgeai_torchmodelopt/xmodelopt/surgery/v1/__init__.py:68: UserWarning: WARNING - xmodelopt.v1.surgery can only replace modules. To replace functions or operators, please use the torch.fx based xmodelopt.v2.surgery instead
+  warnings.warn("WARNING - xmodelopt.v1.surgery can only replace modules. To replace functions or operators, please use the torch.fx based xmodelopt.v2.surgery instead")
+./ortam/lib/python3.10/site-packages/mmengine/runner/checkpoint.py:347: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(filename, map_location=map_location)
+Loads checkpoint by local backend from path: ./model/son/agirlik.pth
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+./araclar/edgeai-mmdetection/mmdet/models/backbones/csp_darknet.py:244: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+./ortam/lib/python3.10/site-packages/torch/functional.py:513: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3609.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+12/20 05:53:18 - mmengine - INFO - Epoch(test) [25/25]    eta: 0:00:00  time: 0.1249  data_time: 0.0323  memory: 369  
+12/20 05:53:18 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.00s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.14s).
+Accumulating evaluation results...
+DONE (t=0.04s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.738
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=1000 ] = 0.943
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=1000 ] = 0.891
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=1000 ] = -1.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=1000 ] = 0.782
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=1000 ] = 0.739
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.793
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=300 ] = 0.793
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=1000 ] = 0.793
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=1000 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=1000 ] = 0.804
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=1000 ] = 0.794
+12/20 05:53:18 - mmengine - INFO - 
++-------------+-------+--------+--------+-------+-------+-------+
+| category    | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++-------------+-------+--------+--------+-------+-------+-------+
+| teneke      | 0.789 | 0.989  | 0.957  | nan   | 0.717 | 0.792 |
+| pet_sise    | 0.836 | 1.0    | 0.989  | nan   | 0.847 | 0.837 |
+| kagit       | 0.604 | 0.9    | 0.782  | nan   | nan   | 0.604 |
+| karton_kutu | 0.723 | 0.884  | 0.838  | nan   | nan   | 0.723 |
+| ambalaj     | nan   | nan    | nan    | nan   | nan   | nan   |
++-------------+-------+--------+--------+-------+-------+-------+
+12/20 05:53:18 - mmengine - INFO - bbox_mAP_copypaste: 0.738 0.943 0.891 -1.000 0.782 0.739
+12/20 05:53:18 - mmengine - INFO - Epoch(test) [25/25]    coco/teneke_precision: 0.7890  coco/pet_sise_precision: 0.8360  coco/kagit_precision: 0.6040  coco/karton_kutu_precision: 0.7230  coco/ambalaj_precision: nan  coco/bbox_mAP: 0.7380  coco/bbox_mAP_50: 0.9430  coco/bbox_mAP_75: 0.8910  coco/bbox_mAP_s: -1.0000  coco/bbox_mAP_m: 0.7820  coco/bbox_mAP_l: 0.7390  data_time: 0.0323  time: 0.1249
+SONUC test_ic.json {'teneke_precision': 0.789, 'pet_sise_precision': 0.836, 'kagit_precision': 0.604, 'karton_kutu_precision': 0.723, 'ambalaj_precision': nan, 'bbox_mAP': 0.738, 'bbox_mAP_50': 0.943, 'bbox_mAP_75': 0.891, 'bbox_mAP_s': -1.0, 'bbox_mAP_m': 0.782, 'bbox_mAP_l': 0.739}
