@@ -71,6 +71,8 @@ taskset -c 0,1 python3 src/kamera.py --model model --kaynak imx219 --kaydet cikt
 | `model/son/` | `agirlik.pth` (epoch 150), `model.onnx`, `model.prototxt`, `siniflar.txt`, `artifacts/` (C7x çıktısı) |
 | `egitim/` | sırayla: ortam, indirme, veri hazırlama, eğitim, dışa aktarma, derleme, paketleme, test |
 | `veri/hazir/test-seti/` | 240 test görseli ve YOLO etiketleri |
+| `veri/hazir/*.json` | eğitim, doğrulama ve test bölmeleri ile etiketleri (COCO biçimi) |
+| `CALISMA_GUNLUGU.md` | kararlar, sorunlar, kontroller ve kalan işler |
 | `kayit/egitim/` | eğitim kaydı ve GPU sıcaklık/güç kaydı |
 | `sonuclar/` | test sonuçları ve derleme kayıtları |
 | `izle.sh` | eğitimi canlı izleme |
